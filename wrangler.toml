@@ -8,3 +8,8 @@ compatibility_date = "2026-11-01"
 binding = "DB"
 database_name = "kt-stats"
 database_id = "DATABASE_ID_SET_BY_WORKFLOW"
+
+# APK files (the private ones sit under private/ and are served only by functions/api/private-dl.js)
+[[r2_buckets]]
+binding = "APPS"
+bucket_name = "abotala-apps"

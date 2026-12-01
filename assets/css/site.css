@@ -295,3 +295,11 @@ svg{display:block}
 .apps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .inst-mini{gap:4px;padding:7px 10px;font-size:12px;max-width:100%}
 .inst-mini svg{width:14px;height:14px;flex:none}
+
+/* ==== 2026-12-01: private apps (download code) ==== */
+.code-panel{display:grid;gap:12px;text-align:center}
+.code-note{margin:0;color:var(--text);font-size:14px;line-height:1.7;opacity:.85}
+.code-input{width:100%;box-sizing:border-box;padding:14px 12px;border-radius:14px;border:1px solid rgba(242,184,75,.55);background:rgba(12,8,6,.6);color:var(--gold-hi);font:600 20px/1 Montserrat,system-ui,sans-serif;letter-spacing:3px;text-align:center;outline:none}
+.code-input:focus{border-color:var(--gold-hi);box-shadow:0 0 0 3px rgba(242,184,75,.18)}
+.code-err{margin:0;min-height:1.4em;color:#ff8a7a;font-size:13px}
+.code-panel .gold-btn{justify-self:center}

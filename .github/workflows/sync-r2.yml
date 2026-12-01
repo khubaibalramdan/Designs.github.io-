@@ -91,6 +91,7 @@ jobs:
           s3 s3 cp latest.json "s3://$BUCKET/latest.json" --content-type application/json --cache-control "no-store"
           for key in $(jq -r '.[]' <<<"$HAVE"); do
             [ "$key" = "latest.json" ] && continue
+            case "$key" in private/*) continue ;; esac   # private apps (code-protected) are managed by their own repo
             if ! jq -e --arg f "$key" '[.[].file] | index($f) != null' latest.json >/dev/null; then
               echo "- removing old $key"; s3 s3 rm "s3://$BUCKET/$key"
             fi

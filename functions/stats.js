@@ -1,6 +1,6 @@
 // K♡T stats page: new downloads, updates, re-downloads, installs and iPhone opens per app (today, 7 days, all time).
 // Visitors (who opened the page, country, device) are in Cloudflare Web Analytics.
-const APPS = [["captain", "أبناء الشمال · الكابتن"], ["rider", "أبناء الشمال · العميل"], ["mytouch", "My-touch"], ["rafeeq", "رفيق دربك"]];
+const APPS = [["captain", "أبناء الشمال · الكابتن"], ["rider", "أبناء الشمال · العميل"], ["mytouch", "My-touch"], ["rafeeq", "رفيق دربك"], ["changan", "Changan EADO EV"]];
 
 export async function onRequestGet({ env }) {
   const now = new Date(Date.now() + 3 * 3600e3);

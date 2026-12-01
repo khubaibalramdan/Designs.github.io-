@@ -236,9 +236,22 @@
     shine(el.closest(".card")); Sfx.tap();
     say(el, "جارٍ التنزيل…");
     try {
-      const m = (await getManifest())[key];
-      if (!m || !m.file) throw new Error("no-file");
-      const r = await fetch(`${R2}/${encodeURIComponent(m.file)}`, { signal: ctrl.signal, cache: "no-store" });
+      let m, r;
+      if (el.hasAttribute("data-private")) {
+        r = await fetch("/api/private-dl", { method: "POST", signal: ctrl.signal, cache: "no-store",
+          headers: { "Content-Type": "application/json" }, body: JSON.stringify({ app: key, code: el.dataset.code || "" }) });
+        delete el.dataset.code;
+        if (r.status === 401 || r.status === 429) {
+          clear(el); Sfx.back();
+          say(el, r.status === 401 ? "الكود غير صحيح" : "محاولات كثيرة خاطئة، جرّب بكرة");
+          return;
+        }
+        m = { file: (r.headers.get("Content-Disposition") || "").match(/filename="([^"]+)"/)?.[1] || key + ".apk", size: 0 };
+      } else {
+        m = (await getManifest())[key];
+        if (!m || !m.file) throw new Error("no-file");
+        r = await fetch(`${R2}/${encodeURIComponent(m.file)}`, { signal: ctrl.signal, cache: "no-store" });
+      }
       if (!r.ok || !r.body) throw new Error("http-" + r.status);
       const total = +r.headers.get("Content-Length") || m.size || 0;
       const reader = r.body.getReader(), chunks = []; let got = 0, shown = -1;
@@ -257,6 +270,30 @@
     }
   };
 
+  // Private apps: a download code is asked first; it is checked on the server (functions/api/private-dl.js).
+  const codeSheet = document.getElementById("code-sheet");
+  const codeIn = codeSheet.querySelector("[data-code-input]");
+  const codeErr = codeSheet.querySelector("[data-code-err]");
+  let codeFor = null;
+  const askCode = el => {
+    codeFor = el; codeIn.value = ""; codeErr.textContent = "";
+    codeSheet.hidden = false; Sfx.tap(); setTimeout(() => codeIn.focus(), 50);
+  };
+  const closeCode = () => { if (codeSheet.hidden) return; codeSheet.hidden = true; codeFor = null; Sfx.back(); };
+  codeSheet.querySelector("[data-code-close]").addEventListener("click", closeCode);
+  codeSheet.addEventListener("click", e => { if (e.target === codeSheet) closeCode(); });
+  codeIn.addEventListener("input", () => {
+    const v = codeIn.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 12);
+    codeIn.value = v.replace(/(.{4})(?=.)/g, "$1-");
+  });
+  codeSheet.querySelector("[data-code-form]").addEventListener("submit", e => {
+    e.preventDefault();
+    if (codeIn.value.replace(/-/g, "").length !== 12) { codeErr.textContent = "الكود 12 حرف ورقم"; return; }
+    const el = codeFor; el.dataset.code = codeIn.value;
+    codeSheet.hidden = true; codeFor = null;
+    download(el);
+  });
+
   document.querySelectorAll("[data-dl]").forEach(el => {
     const key = el.dataset.dl;
     el.querySelector("[data-get]").addEventListener("click", () => {
@@ -270,6 +307,7 @@
         const t = setInterval(() => { setPct(el, v); if (++v > 99) { clearInterval(t); done(el, "", "demo.apk"); } }, 40);
         jobs.set(el, { ctrl: { abort: () => clearInterval(t) } }); return;
       }
+      if (el.hasAttribute("data-private")) return askCode(el);
       download(el);
     });
     const inst = el.querySelector("[data-install]");
@@ -331,6 +369,12 @@
       "بيرن، بيفتح التطبيقات، وبيقرأ رسائل الواتساب وبيرد عليها",
       "إيدك على الستيرنغ وعيونك على الطريق",
       "قريباً · لأندرويد"]],
+    changan: ["Changan EADO EV", [
+      "لسيارة شانجان إيدو الكهربائية",
+      "نسبة البطارية والمدى المتوقع والاستهلاك، وبتتعلّم من قيادتك بالـGPS",
+      "محاكاة المقصورة كاملة: المقود، التكييف، الجير، الأضواء، المسّاحات والمفتاح",
+      "لوحة عدّادات حيّة، وربط OBD اختياري",
+      "التنزيل بكود خاص · لأندرويد فقط"]],
     cashier: ["الكاشير الذكي", [
       "نظام كاش ومخزون للسوبر ماركت والمحلات",
       "قريباً"]]

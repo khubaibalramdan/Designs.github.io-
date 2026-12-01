@@ -1,7 +1,7 @@
 // Counts one event from the K♡T page: new download, update, re-download, install tapped, or iPhone app opened.
 // Stored per day in the D1 database "kt-stats" (binding DB). No personal data is kept.
 const EVENTS = ["new", "update", "redo", "download", "install", "open"];   // "download" = older page version, counted as new
-const APPS = ["captain", "rider", "mytouch", "rafeeq"];
+const APPS = ["captain", "rider", "mytouch", "rafeeq", "changan"];
 
 export async function onRequestPost({ request, env }) {
   const origin = request.headers.get("Origin");
