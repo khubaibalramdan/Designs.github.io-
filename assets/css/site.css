@@ -303,3 +303,7 @@ svg{display:block}
 .code-input:focus{border-color:var(--gold-hi);box-shadow:0 0 0 3px rgba(242,184,75,.18)}
 .code-err{margin:0;min-height:1.4em;color:#ff8a7a;font-size:13px}
 .code-panel .gold-btn{justify-self:center}
+.code-contact{display:grid;gap:8px;justify-items:center;margin-top:4px;padding-top:12px;border-top:1px solid rgba(242,184,75,.22)}
+.code-contact p{margin:0;color:var(--text);font-size:13px;opacity:.8}
+.wa-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 22px;border-radius:999px;text-decoration:none;font-weight:700;font-size:15px;color:#eafff1;background:linear-gradient(180deg,#2fc76a,#1e9e52);box-shadow:0 6px 18px rgba(30,158,82,.35),inset 0 1px 0 rgba(255,255,255,.25)}
+.wa-btn svg{width:20px;height:20px}
