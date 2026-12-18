@@ -166,7 +166,7 @@
   // Safeer card (apps not ready yet, so «قريباً»): details -> the two apps (captain / customer).
   const sf = document.querySelector("[data-safeer]");
   if (sf) {
-    const sfStage = n => { shine(sf); (n < sf.dataset.stage ? Sfx.back : Sfx.tap)(); sf.dataset.stage = n; deck.update(); };
+    const sfStage = n => { shine(sf); (n < sf.dataset.stage ? Sfx.back : Sfx.tap)(); sf.dataset.stage = n; applyTheme(); deck.update(); };
     sf.querySelector("[data-safeer-open]").addEventListener("click", e => { e.stopPropagation(); sfStage("1"); });
     sf.querySelector("[data-safeer-back]").addEventListener("click", () => sfStage("0"));
     sf.addEventListener("click", e => { if (sf.dataset.stage === "0" && !e.target.closest("button")) sfStage("1"); });
@@ -175,7 +175,8 @@
   // The page takes the colors of the card in front (data-theme-card); cards without one keep the original gold.
   const applyTheme = () => {
     const sl = deck.slides[deck.activeIndex], c = sl && sl.querySelector("[data-theme-card]");
-    if (c) document.documentElement.dataset.theme = c.dataset.themeCard; else delete document.documentElement.dataset.theme;
+    // Safeer turns the whole page blue only once its card is opened (captain / customer view); closed it stays gold.
+    if (c && !(c.hasAttribute("data-safeer") && c.dataset.stage !== "1")) document.documentElement.dataset.theme = c.dataset.themeCard; else delete document.documentElement.dataset.theme;
   };
   deck.on("slideChange", applyTheme);
   applyTheme();
