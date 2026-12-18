@@ -9,7 +9,7 @@ binding = "DB"
 database_name = "kt-stats"
 database_id = "DATABASE_ID_SET_BY_WORKFLOW"
 
-# APK files (the private ones sit under private/ and are served only by functions/api/private-dl.js)
+# APK files (anything under private/ is kept as is by the sync workflow)
 [[r2_buckets]]
 binding = "APPS"
 bucket_name = "abotala-apps"
