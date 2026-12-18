@@ -163,6 +163,23 @@
   card.querySelectorAll("[data-pick]").forEach(b => b.addEventListener("click", () => setStage("2", b.dataset.pick)));
   card.querySelectorAll("[data-back]").forEach(b => b.addEventListener("click", () => setStage(card.dataset.stage === "2" && !myPhone ? "1" : "0")));
 
+  // Safeer card (apps not ready yet, so «قريباً»): details -> the two apps (captain / customer).
+  const sf = document.querySelector("[data-safeer]");
+  if (sf) {
+    const sfStage = n => { shine(sf); (n < sf.dataset.stage ? Sfx.back : Sfx.tap)(); sf.dataset.stage = n; deck.update(); };
+    sf.querySelector("[data-safeer-open]").addEventListener("click", e => { e.stopPropagation(); sfStage("1"); });
+    sf.querySelector("[data-safeer-back]").addEventListener("click", () => sfStage("0"));
+    sf.addEventListener("click", e => { if (sf.dataset.stage === "0" && !e.target.closest("button")) sfStage("1"); });
+  }
+
+  // The page takes the colors of the card in front (data-theme-card); cards without one keep the original gold.
+  const applyTheme = () => {
+    const sl = deck.slides[deck.activeIndex], c = sl && sl.querySelector("[data-theme-card]");
+    if (c) document.documentElement.dataset.theme = c.dataset.themeCard; else delete document.documentElement.dataset.theme;
+  };
+  deck.on("slideChange", applyTheme);
+  applyTheme();
+
   // ---- Downloads: real progress 0 -> 100 inside the page ----
   // The APK files sit in Cloudflare R2 (copied there from this repo's GitHub Releases by .github/workflows/sync-r2.yml).
   // latest.json lists the newest file of each app: { "captain": { "file": "...apk", "size": 123 }, ... }.
